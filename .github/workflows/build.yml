@@ -172,7 +172,7 @@ jobs:
         run: cc -std=c99 -Wall -Wextra neve.c test.c -o teste && ./teste
       - name: Compilar com PS2SDK e gsKit oficiais
         run: |
-          docker run --rm -v "$PWD:/work" -w /work ghcr.io/ps2dev/ps2dev:latest sh -c 'make clean && make'
+          docker run --rm -v "$PWD:/work" -w /work ghcr.io/ps2dev/ps2dev:latest sh -ec 'apk add --no-cache build-base bash && make clean && make'
           test -s NEVE.ELF
           file NEVE.ELF
       - name: Criar ISO9660
